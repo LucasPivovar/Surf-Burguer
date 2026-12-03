@@ -1,0 +1,205 @@
+:root {
+  /* Surf Burguer Lanches — Preto Chapa + Vermelho Surf + Amarelo Solar */
+  --bg-canvas: #0f0f0e;
+  --bg-surface: #171614;
+  --bg-elevated: #211f1c;
+
+  --surf-red: #d62828;
+  --surf-red-hover: #b81f1f;
+  --surf-yellow: #f4c430;
+  --surf-yellow-hover: #dfb01d;
+
+  --text-primary: #f8f4ec;
+  --text-secondary: #c2bbb0;
+  --text-muted: #8c857b;
+
+  --border-hairline: rgba(248, 244, 236, 0.11);
+  --border-strong: rgba(248, 244, 236, 0.24);
+
+  --font-display: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.12;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--surf-yellow);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: clamp(18px, 3.5vw, 56px);
+}
+
+.section {
+  padding-block: 56px;
+}
+
+@media (min-width: 960px) {
+  .section {
+    padding-block: 84px;
+  }
+}
+
+.section-surface {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+button,
+.btn,
+.nav-link,
+.tab-btn {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out,
+    transform 60ms ease-out;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-red {
+  background-color: var(--surf-red);
+  color: #ffffff;
+}
+
+.btn-yellow {
+  background-color: var(--surf-yellow);
+  color: #141311;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+@media (hover: hover) {
+  .btn-red:hover {
+    background-color: var(--surf-red-hover);
+  }
+  .btn-yellow:hover {
+    background-color: var(--surf-yellow-hover);
+  }
+  .btn-outline:hover {
+    background-color: rgba(248, 244, 236, 0.08);
+    border-color: var(--text-primary);
+  }
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--surf-yellow);
+}
+
+@media (min-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 14px;
+  }
+}
