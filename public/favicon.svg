@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="boardGrad" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#f4c430" />
+      <stop offset="52%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d62828" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0f0f0e" />
+  <g transform="translate(32 32) rotate(-24)">
+    <!-- Surfboard body -->
+    <path
+      d="M 0 -24 C 10.5 -14, 12 4, 8.2 19 L 4 23 L -4 23 L -8.2 19 C -12 4, -10.5 -14, 0 -24 Z"
+      fill="url(#boardGrad)"
+      stroke="#faf7f2"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <!-- Center stringer line -->
+    <line x1="0" y1="-22.5" x2="0" y2="22" stroke="#faf7f2" stroke-opacity="0.45" stroke-width="1.2" />
+    <!-- Palm silhouette matching Surf Burguer sign -->
+    <path d="M 0.5 15 Q -1 6, 1 -2" fill="none" stroke="#1a120b" stroke-width="2" stroke-linecap="round" />
+    <path d="M 1 -2 Q -4 -5, -7 -1.5 M 1 -2 Q -3 -7, -6 -6 M 1 -2 Q 5 -5.5, 7.5 -2 M 1 -2 Q 4 -7, 6.5 -6.5 M 1 -2 Q 0.5 -8, 1.5 -9" fill="none" stroke="#1a120b" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+</svg>
