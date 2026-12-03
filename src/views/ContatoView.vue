@@ -33,7 +33,7 @@
           </dl>
 
           <div class="actions">
-            <a :href="waHref" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">
+            <a :href="waHref" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               Chamar no WhatsApp
             </a>
             <a :href="SHOP_INFO.mapsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline">

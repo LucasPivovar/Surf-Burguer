@@ -25,7 +25,7 @@
             :href="whatsappUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-red header-wa hide-sm"
+            class="btn btn-whatsapp header-wa hide-sm"
           >
             <MessageCircle :size="15" :stroke-width="2.2" />
             <span>Pedir no WhatsApp</span>
@@ -102,7 +102,7 @@
                 :href="whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-red mobile-wa-btn"
+                class="btn btn-whatsapp mobile-wa-btn"
                 @click="mobileOpen = false"
               >
                 <MessageCircle :size="17" :stroke-width="2.2" />

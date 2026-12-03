@@ -100,7 +100,7 @@
               :href="orderWhatsappHref"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-yellow send-btn"
+              class="btn btn-whatsapp send-btn"
             >
               Finalizar pedido no WhatsApp
             </a>

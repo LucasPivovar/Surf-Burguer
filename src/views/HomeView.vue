@@ -30,7 +30,7 @@
               :href="whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-red btn-lg"
+              class="btn btn-whatsapp btn-lg"
             >
               Pedir no WhatsApp
             </a>
@@ -316,7 +316,7 @@
               :href="whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-yellow btn-lg"
+              class="btn btn-whatsapp btn-lg"
             >
               Pedir no WhatsApp · {{ SHOP_INFO.phoneDisplay }}
             </a>

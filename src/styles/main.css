@@ -164,6 +164,11 @@ button,
   color: #141311;
 }
 
+.btn-whatsapp {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
 .btn-outline {
   background-color: transparent;
   color: var(--text-primary);
@@ -176,6 +181,9 @@ button,
   }
   .btn-yellow:hover {
     background-color: var(--surf-yellow-hover);
+  }
+  .btn-whatsapp:hover {
+    background-color: #15803d;
   }
   .btn-outline:hover {
     background-color: rgba(248, 244, 236, 0.08);

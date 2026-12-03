@@ -120,7 +120,7 @@
     <section class="motto-band">
       <div class="container motto-inner" data-reveal>
         <p>“{{ SHOP_INFO.motto }}”</p>
-        <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-lg">
+        <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
           Pedir no WhatsApp · {{ SHOP_INFO.phoneDisplay }}
         </a>
       </div>
