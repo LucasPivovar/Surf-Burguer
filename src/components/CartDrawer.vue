@@ -150,19 +150,31 @@ const orderWhatsappHref = computed(() =>
   width: 100%;
   max-width: 420px;
   height: 100%;
+  height: 100dvh;
   background-color: var(--bg-surface);
   border-left: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .drawer-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 22px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border-hairline);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--bg-surface);
+}
+
+@media (min-width: 480px) {
+  .drawer-head {
+    padding: 20px 22px;
+  }
 }
 
 .drawer-head h2 {
@@ -207,7 +219,7 @@ const orderWhatsappHref = computed(() =>
 .cart-items {
   list-style: none;
   margin: 0;
-  padding: 0 22px;
+  padding: 0 18px;
 }
 
 .cart-row {
@@ -217,6 +229,11 @@ const orderWhatsappHref = computed(() =>
   gap: 12px;
   padding-block: 14px;
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.cart-info {
+  min-width: 0;
+  flex: 1;
 }
 
 .cart-info strong {
@@ -234,11 +251,12 @@ const orderWhatsappHref = computed(() =>
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .qty-btn {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -250,14 +268,14 @@ const orderWhatsappHref = computed(() =>
 }
 
 .qty-val {
-  min-width: 20px;
+  min-width: 22px;
   text-align: center;
   font-size: 14px;
   font-weight: 700;
 }
 
 .checkout-form {
-  padding: 18px 22px;
+  padding: 16px 18px;
   display: grid;
   gap: 12px;
 }
@@ -269,13 +287,15 @@ const orderWhatsappHref = computed(() =>
 }
 
 .mode-btn {
-  min-height: 40px;
+  min-height: 44px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-canvas);
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -295,10 +315,22 @@ const orderWhatsappHref = computed(() =>
 
 .drawer-footer {
   margin-top: auto;
-  padding: 18px 22px 24px;
+  padding: 16px 18px max(24px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border-hairline);
   display: grid;
   gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .cart-items {
+    padding: 0 22px;
+  }
+  .checkout-form {
+    padding: 18px 22px;
+  }
+  .drawer-footer {
+    padding: 18px 22px 24px;
+  }
 }
 
 .total-row {

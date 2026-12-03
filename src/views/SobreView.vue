@@ -162,9 +162,15 @@ const faqs = [
 <style scoped>
 .page-banner {
   position: relative;
-  padding-block: 68px 56px;
+  padding-block: 44px 36px;
   overflow: hidden;
   border-bottom: 3px solid var(--surf-red);
+}
+
+@media (min-width: 768px) {
+  .page-banner {
+    padding-block: 68px 56px;
+  }
 }
 
 .banner-bg {
@@ -188,14 +194,14 @@ const faqs = [
 
 .banner-quote {
   font-family: 'Caveat', cursive;
-  font-size: 1.7rem;
+  font-size: clamp(1.35rem, 4.4vw, 1.7rem);
   font-weight: 700;
   color: var(--surf-yellow);
   margin-bottom: 6px;
 }
 
 .banner-inner h1 {
-  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-size: clamp(1.7rem, 5.8vw, 3.3rem);
   margin-bottom: 10px;
 }
 
@@ -283,6 +289,13 @@ const faqs = [
 
 .about-copy .btn {
   margin-top: 8px;
+}
+
+@media (max-width: 479px) {
+  .about-copy .btn,
+  .motto-inner .btn {
+    width: 100%;
+  }
 }
 
 /* Galeria do Espaço */

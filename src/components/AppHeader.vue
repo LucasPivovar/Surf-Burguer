@@ -33,7 +33,7 @@
             @click="openDrawer"
           >
             <ShoppingBag :size="16" :stroke-width="2.1" />
-            <span>Sacola</span>
+            <span class="cart-label">Sacola</span>
             <span v-if="totalItems > 0" class="cart-count tabular-nums">{{ totalItems }}</span>
           </button>
 
@@ -51,25 +51,31 @@
       </div>
     </div>
 
-    <div v-if="mobileOpen" class="mobile-drawer">
-      <nav class="container mobile-nav" aria-label="Navegação móvel">
-        <RouterLink to="/" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
-          Início
-        </RouterLink>
-        <RouterLink to="/sobre" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
-          Sobre a Casa
-        </RouterLink>
-        <RouterLink to="/cardapio" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
-          Cardápio Completo
-        </RouterLink>
-        <RouterLink to="/combos" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
-          Combos Individuais e Família
-        </RouterLink>
-        <RouterLink to="/contato" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
-          Horários e Localização
-        </RouterLink>
-      </nav>
-    </div>
+    <Transition name="mobile-menu">
+      <div v-if="mobileOpen" class="mobile-drawer">
+        <nav class="container mobile-nav" aria-label="Navegação móvel">
+          <RouterLink to="/" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
+            Início
+          </RouterLink>
+          <RouterLink to="/sobre" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
+            Sobre a Casa
+          </RouterLink>
+          <RouterLink to="/cardapio" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
+            Cardápio Completo
+          </RouterLink>
+          <RouterLink to="/combos" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
+            Combos Individuais e Família
+          </RouterLink>
+          <RouterLink to="/contato" class="mobile-link" active-class="is-active" @click="mobileOpen = false">
+            Horários e Localização
+          </RouterLink>
+          <a :href="SHOP_INFO.phoneHref" class="mobile-phone tabular-nums">
+            <Phone :size="16" :stroke-width="2.1" />
+            <span>Ligar / WhatsApp: {{ SHOP_INFO.phoneDisplay }}</span>
+          </a>
+        </nav>
+      </div>
+    </Transition>
   </header>
 </template>
 
@@ -111,23 +117,38 @@ watch(
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 10px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .brand-logo {
-  height: 40px;
+  height: 32px;
+  max-width: 175px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
+@media (min-width: 480px) {
+  .nav-inner {
+    gap: 16px;
+  }
+  .brand-logo {
+    height: 40px;
+    max-width: none;
+  }
+}
+
 @media (min-width: 768px) {
+  .nav-inner {
+    gap: 20px;
+  }
   .brand-logo {
     height: 46px;
   }
@@ -163,7 +184,14 @@ watch(
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .nav-actions {
+    gap: 14px;
+  }
 }
 
 .header-phone {
@@ -178,7 +206,21 @@ watch(
 
 .cart-trigger {
   min-height: 40px;
-  padding: 8px 16px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+@media (min-width: 480px) {
+  .cart-trigger {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .cart-label {
+    display: none;
+  }
 }
 
 .cart-count {
@@ -231,6 +273,29 @@ watch(
 .mobile-link.is-active {
   background-color: rgba(244, 196, 48, 0.14);
   color: var(--surf-yellow);
+}
+
+.mobile-phone {
+  margin-top: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border-hairline);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--surf-yellow);
+}
+
+.mobile-menu-enter-active,
+.mobile-menu-leave-active {
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.mobile-menu-enter-from,
+.mobile-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 .hide-sm {

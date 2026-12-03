@@ -69,9 +69,15 @@ const waHref = buildWhatsAppUrl('Aloha! Gostaria de fazer um pedido na Surf Burg
 <style scoped>
 .page-banner {
   position: relative;
-  padding-block: 56px 44px;
+  padding-block: 40px 32px;
   overflow: hidden;
   border-bottom: 2px solid var(--surf-red);
+}
+
+@media (min-width: 768px) {
+  .page-banner {
+    padding-block: 56px 44px;
+  }
 }
 
 .banner-bg {
@@ -94,7 +100,7 @@ const waHref = buildWhatsAppUrl('Aloha! Gostaria de fazer um pedido na Surf Burg
 }
 
 .banner-inner h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.65rem, 5.5vw, 3rem);
   margin-bottom: 8px;
 }
 
@@ -104,7 +110,7 @@ const waHref = buildWhatsAppUrl('Aloha! Gostaria de fazer um pedido na Surf Burg
 
 .contact-grid {
   display: grid;
-  gap: 36px;
+  gap: 28px;
   align-items: start;
 }
 
@@ -120,23 +126,29 @@ const waHref = buildWhatsAppUrl('Aloha! Gostaria de fazer um pedido na Surf Burg
   border: 1px solid var(--border-strong);
   border-top: 4px solid var(--surf-red);
   border-radius: 12px;
-  padding: 28px;
+  padding: 20px 18px;
+}
+
+@media (min-width: 640px) {
+  .info-card {
+    padding: 28px;
+  }
 }
 
 .aloha-quote {
   font-family: 'Caveat', cursive;
-  font-size: 1.55rem;
+  font-size: clamp(1.35rem, 4vw, 1.55rem);
   font-weight: 700;
   color: var(--surf-yellow);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .details {
-  margin: 0 0 28px;
+  margin: 0 0 24px;
   display: grid;
-  gap: 18px;
+  gap: 16px;
   border-top: 1px solid var(--border-hairline);
-  padding-top: 20px;
+  padding-top: 18px;
 }
 
 .details dt {
@@ -147,23 +159,35 @@ const waHref = buildWhatsAppUrl('Aloha! Gostaria de fazer um pedido na Surf Burg
 
 .details dd {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (max-width: 479px) {
+  .actions .btn {
+    width: 100%;
+  }
 }
 
 .map-box {
   position: relative;
   z-index: 1;
-  height: 380px;
+  height: 280px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
+}
+
+@media (min-width: 768px) {
+  .map-box {
+    height: 380px;
+  }
 }
 
 .map-box iframe {

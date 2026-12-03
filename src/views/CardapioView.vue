@@ -66,7 +66,7 @@
           <h2 class="group-heading">BEBIDAS GELADAS</h2>
           <div class="drinks-board">
             <div v-for="bebida in filteredDrinks" :key="bebida.id" class="drink-row">
-              <div>
+              <div class="drink-info">
                 <strong>{{ bebida.name }}</strong>
                 <small v-if="bebida.note">{{ bebida.note }}</small>
               </div>
@@ -79,6 +79,13 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div v-if="!filteredFoods.length && (!showDrinks || !filteredDrinks.length)" class="empty-search">
+          <p>Nenhum item encontrado para “{{ query }}”.</p>
+          <button type="button" class="btn btn-outline" @click="query = ''; activeTab = 'Todos'">
+            Ver todo o cardápio
+          </button>
         </div>
       </div>
     </section>
@@ -136,9 +143,15 @@ function addAndOpen(item) {
 <style scoped>
 .page-banner {
   position: relative;
-  padding-block: 56px 40px;
+  padding-block: 40px 32px;
   overflow: hidden;
   border-bottom: 2px solid var(--surf-red);
+}
+
+@media (min-width: 768px) {
+  .page-banner {
+    padding-block: 56px 40px;
+  }
 }
 
 .banner-bg {
@@ -161,31 +174,58 @@ function addAndOpen(item) {
 }
 
 .banner-inner h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.7rem, 5.5vw, 3rem);
   margin-bottom: 8px;
 }
 
 .banner-inner p {
   color: var(--text-secondary);
   max-width: 56ch;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .controls-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+@media (min-width: 860px) {
+  .controls-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
 }
 
 .tab-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.tab-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tab-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
 }
 
 .tab-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   min-height: 40px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
@@ -204,25 +244,41 @@ function addAndOpen(item) {
 }
 
 .search-input {
-  max-width: 300px;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 860px) {
+  .search-input {
+    max-width: 300px;
+  }
 }
 
 .dishes-grid {
   display: grid;
-  gap: 24px;
+  gap: 20px;
   grid-template-columns: 1fr;
-  margin-bottom: 56px;
+  margin-bottom: 44px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 600px) {
   .dishes-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 920px) {
+  .dishes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1220px) {
   .dishes-grid {
     grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 56px;
   }
 }
 
@@ -316,7 +372,13 @@ function addAndOpen(item) {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
-  padding: 8px 24px;
+  padding: 6px 16px;
+}
+
+@media (min-width: 640px) {
+  .drinks-board {
+    padding: 8px 24px;
+  }
 }
 
 @media (min-width: 860px) {
@@ -330,14 +392,23 @@ function addAndOpen(item) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding-block: 14px;
   border-bottom: 1px dashed rgba(248, 244, 236, 0.16);
 }
 
+.drink-row:last-child {
+  border-bottom: 0;
+}
+
+.drink-info {
+  min-width: 0;
+  flex: 1;
+}
+
 .drink-row strong {
   display: block;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 
 .drink-row small {
@@ -348,19 +419,39 @@ function addAndOpen(item) {
 .drink-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .drink-row strong {
+    font-size: 14.5px;
+  }
+  .drink-right {
+    gap: 14px;
+  }
 }
 
 .price {
   color: var(--surf-yellow);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .btn-xs {
-  min-height: 34px;
+  min-height: 36px;
   padding: 6px 12px;
   font-size: 12.5px;
+}
+
+.empty-search {
+  text-align: center;
+  padding: 48px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-secondary);
 }
 </style>

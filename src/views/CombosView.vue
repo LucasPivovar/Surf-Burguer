@@ -87,9 +87,15 @@ function addAndOpen(item) {
 <style scoped>
 .page-banner {
   position: relative;
-  padding-block: 56px 44px;
+  padding-block: 40px 32px;
   overflow: hidden;
   border-bottom: 2px solid var(--surf-red);
+}
+
+@media (min-width: 768px) {
+  .page-banner {
+    padding-block: 56px 44px;
+  }
 }
 
 .banner-bg {
@@ -112,7 +118,7 @@ function addAndOpen(item) {
 }
 
 .banner-inner h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.65rem, 5.5vw, 3rem);
   margin-bottom: 8px;
 }
 
@@ -122,30 +128,44 @@ function addAndOpen(item) {
 }
 
 .group-heading {
-  font-size: 1.55rem;
+  font-size: clamp(1.3rem, 4vw, 1.55rem);
   color: var(--surf-yellow);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .mt-56 {
-  margin-top: 56px;
+  margin-top: 40px;
+}
+
+@media (min-width: 768px) {
+  .mt-56 {
+    margin-top: 56px;
+  }
 }
 
 .dishes-grid {
   display: grid;
-  gap: 24px;
+  gap: 20px;
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 600px) {
   .dishes-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 920px) {
+  .dishes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1220px) {
   .dishes-grid {
     grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
   }
 }
 

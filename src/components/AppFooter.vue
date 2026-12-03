@@ -54,33 +54,48 @@ const year = new Date().getFullYear()
 .site-footer {
   background-color: var(--bg-surface);
   border-top: 2px solid var(--surf-red);
-  padding-top: 52px;
-  padding-bottom: 32px;
+  padding-top: 40px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-top: 52px;
+    padding-bottom: 32px;
+  }
 }
 
 .footer-grid {
   display: grid;
-  gap: 32px;
+  gap: 28px;
   grid-template-columns: 1fr;
-  padding-bottom: 36px;
+  padding-bottom: 28px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 @media (min-width: 768px) {
   .footer-grid {
+    gap: 32px;
+    padding-bottom: 36px;
     grid-template-columns: 1.4fr 0.8fr 1.1fr;
   }
 }
 
 .footer-logo-link {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .footer-logo {
-  height: 46px;
+  height: 38px;
   width: auto;
   object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .footer-logo {
+    height: 46px;
+  }
 }
 
 .footer-motto {

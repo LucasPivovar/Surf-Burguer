@@ -154,7 +154,7 @@
             <ChevronLeft :size="24" :stroke-width="2.3" />
           </button>
 
-          <div ref="trackRef" class="carousel-track" data-stagger>
+          <div ref="trackRef" class="carousel-track" data-stagger @scroll.passive="onTrackScroll">
             <article
               v-for="item in carouselItems"
               :key="item.id"
@@ -421,14 +421,31 @@ async function selectTab(tab) {
   }
 }
 
+function getCardStep() {
+  if (!trackRef.value) return 340
+  const card = trackRef.value.querySelector('.dish-card')
+  if (!card) return 340
+  const gap = parseFloat(getComputedStyle(trackRef.value).columnGap || getComputedStyle(trackRef.value).gap) || 18
+  return card.offsetWidth + gap
+}
+
+function onTrackScroll() {
+  if (!trackRef.value) return
+  const step = getCardStep()
+  const idx = Math.round(trackRef.value.scrollLeft / step)
+  const maxIdx = Math.max(0, carouselItems.value.length - 1)
+  activeSlide.value = Math.min(maxIdx, Math.max(0, idx))
+}
+
 function slideCarousel(dir) {
   if (!trackRef.value) return
-  const total = carouselItems.value.length
-  activeSlide.value = (activeSlide.value + dir + total) % total
-  const target = Math.max(0, trackRef.value.scrollLeft + dir * 365)
+  const step = getCardStep()
+  const maxScroll = Math.max(0, trackRef.value.scrollWidth - trackRef.value.clientWidth)
+  const next = trackRef.value.scrollLeft + dir * step
+  const target = Math.min(maxScroll, Math.max(0, next))
   gsap.to(trackRef.value, {
     scrollLeft: target,
-    duration: 0.65,
+    duration: 0.55,
     ease: 'power3.out',
     overwrite: 'auto'
   })
@@ -444,12 +461,19 @@ function addAndOpen(item) {
 /* 1. Hero Full-Bleed */
 .hero {
   position: relative;
-  min-height: 540px;
+  min-height: 460px;
   display: flex;
   align-items: center;
-  padding-block: 76px 88px;
+  padding-block: 52px 60px;
   overflow: hidden;
   background-color: var(--bg-canvas);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    min-height: 540px;
+    padding-block: 76px 88px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -472,11 +496,22 @@ function addAndOpen(item) {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    rgba(10, 10, 9, 0.94) 0%,
-    rgba(10, 10, 9, 0.72) 56%,
-    rgba(10, 10, 9, 0.22) 100%
+    180deg,
+    rgba(10, 10, 9, 0.76) 0%,
+    rgba(10, 10, 9, 0.86) 62%,
+    rgba(10, 10, 9, 0.96) 100%
   );
+}
+
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 10, 9, 0.94) 0%,
+      rgba(10, 10, 9, 0.72) 56%,
+      rgba(10, 10, 9, 0.22) 100%
+    );
+  }
 }
 
 .hero-inner {
@@ -490,17 +525,17 @@ function addAndOpen(item) {
 
 .hero-quote {
   font-family: 'Caveat', cursive;
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-size: clamp(1.35rem, 4.6vw, 2.15rem);
   font-weight: 700;
   color: var(--surf-yellow);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+  font-size: clamp(1.75rem, 6vw, 3.65rem);
   line-height: 1.08;
   color: #ffffff;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-copy h1 span {
@@ -508,20 +543,26 @@ function addAndOpen(item) {
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
   color: var(--text-secondary);
   max-width: 54ch;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (max-width: 479px) {
+  .hero-actions .btn {
+    width: 100%;
+  }
 }
 
 .btn-lg {
-  padding: 13px 26px;
+  padding: 13px 24px;
   font-size: 14.5px;
 }
 
@@ -584,7 +625,7 @@ function addAndOpen(item) {
 
 .story-grid {
   display: grid;
-  gap: 44px;
+  gap: 32px;
   align-items: center;
 }
 
@@ -683,7 +724,13 @@ function addAndOpen(item) {
 }
 
 .story-btn {
-  margin-top: 26px;
+  margin-top: 24px;
+}
+
+@media (max-width: 479px) {
+  .story-btn {
+    width: 100%;
+  }
 }
 
 /* 4. Carrossel com Setas nas Laterais das Fotos */
@@ -722,11 +769,29 @@ function addAndOpen(item) {
 
 .board-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.board-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .board-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
 }
 
 .board-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
   min-height: 40px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
@@ -783,11 +848,16 @@ function addAndOpen(item) {
 }
 
 @media (max-width: 640px) {
+  .carousel-stage {
+    gap: 0;
+  }
   .side-arrow {
     position: absolute;
-    top: 34%;
-    width: 40px;
-    height: 40px;
+    top: 102px;
+    width: 38px;
+    height: 38px;
+    background-color: rgba(15, 15, 14, 0.84);
+    backdrop-filter: blur(6px);
   }
   .side-prev {
     left: 6px;
@@ -801,11 +871,20 @@ function addAndOpen(item) {
   flex: 1;
   min-width: 0;
   display: flex;
-  gap: 22px;
+  gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 10px 4px 18px;
+  scroll-padding-inline: 4px;
+  padding: 8px 4px 16px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .carousel-track {
+    gap: 22px;
+    padding: 10px 4px 18px;
+  }
 }
 
 .carousel-track::-webkit-scrollbar {
@@ -813,7 +892,7 @@ function addAndOpen(item) {
 }
 
 .dish-card {
-  flex: 0 0 min(340px, 82vw);
+  flex: 0 0 min(320px, 84vw);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -822,6 +901,12 @@ function addAndOpen(item) {
   border-radius: 12px;
   overflow: hidden;
   transition: border-color 180ms ease-out, box-shadow 220ms ease-out;
+}
+
+@media (min-width: 640px) {
+  .dish-card {
+    flex: 0 0 340px;
+  }
 }
 
 .dish-card.is-featured {
@@ -896,17 +981,35 @@ function addAndOpen(item) {
 }
 
 .carousel-footer {
-  margin-top: 22px;
+  margin-top: 18px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .carousel-footer {
+    margin-top: 22px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
 }
 
 .dash-dots {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .dash-dots {
+    justify-content: flex-start;
+  }
 }
 
 .dash {
@@ -928,8 +1031,14 @@ function addAndOpen(item) {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 32px;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 479px) {
+  .family-head .btn {
+    width: 100%;
+  }
 }
 
 .family-head h2 {
@@ -1189,18 +1298,29 @@ function addAndOpen(item) {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    95deg,
+    180deg,
     rgba(24, 9, 6, 0.88) 0%,
-    rgba(110, 22, 16, 0.72) 52%,
-    rgba(24, 10, 6, 0.82) 100%
+    rgba(96, 18, 14, 0.8) 52%,
+    rgba(20, 8, 5, 0.92) 100%
   );
+}
+
+@media (min-width: 960px) {
+  .aloha-overlay {
+    background: linear-gradient(
+      95deg,
+      rgba(24, 9, 6, 0.88) 0%,
+      rgba(110, 22, 16, 0.72) 52%,
+      rgba(24, 10, 6, 0.82) 100%
+    );
+  }
 }
 
 .aloha-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  gap: 36px;
+  gap: 28px;
   align-items: center;
 }
 
@@ -1213,28 +1333,34 @@ function addAndOpen(item) {
 
 .aloha-motto {
   font-family: 'Caveat', cursive;
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.45rem, 4.4vw, 2.2rem);
   font-weight: 700;
   color: #fff2b2;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .aloha-copy h2 {
   color: #ffffff;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
   margin-bottom: 12px;
 }
 
 .aloha-addr {
   color: rgba(255, 255, 255, 0.9);
-  font-size: 15px;
-  margin-bottom: 24px;
+  font-size: 14.5px;
+  margin-bottom: 22px;
 }
 
 .aloha-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (max-width: 479px) {
+  .aloha-actions .btn {
+    width: 100%;
+  }
 }
 
 .btn-aloha-outline {
@@ -1246,10 +1372,16 @@ function addAndOpen(item) {
 .map-wrap {
   position: relative;
   z-index: 1;
-  height: 340px;
+  height: 260px;
   border-radius: 12px;
   overflow: hidden;
   border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+@media (min-width: 768px) {
+  .map-wrap {
+    height: 340px;
+  }
 }
 
 .map-wrap iframe {

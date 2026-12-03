@@ -70,6 +70,7 @@ h1,
 h2 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 h3,
@@ -98,11 +99,17 @@ p {
 .container {
   width: 100%;
   margin: 0 auto;
-  padding-inline: clamp(18px, 3.5vw, 56px);
+  padding-inline: clamp(16px, 4vw, 56px);
 }
 
 .section {
-  padding-block: 56px;
+  padding-block: 44px;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-block: 60px;
+  }
 }
 
 @media (min-width: 960px) {
